@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f5ec">
+<title>Doe</title>
+
+<link rel="icon" href="photo/image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+    --wine: #350616;
+    --wine-light: #5a2638;
+    --cream: #f6f5ec;
+    --gold: #c7a477;
+    --ease: cubic-bezier(.2,.75,.25,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    direction: ltr;
+    overflow-x: hidden;
+    background: var(--cream) !important;
+    color: var(--wine);
+}
+
+img, video { max-width: 100%; }
+
+/* SCROLL PROGRESS */
+.scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 2000;
+    background: rgba(53,6,22,.12);
+}
+
+.scroll-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--wine);
+}
+
+/* HEADER */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background: transparent;
+    transition: padding .4s, background .4s, box-shadow .4s;
+    direction: ltr;
+}
+
+.header.scrolled {
+    padding: 15px 45px;
+    background: rgba(53,6,22,.88);
+    box-shadow: 0 10px 35px rgba(0,0,0,.12);
+    border-bottom: 1px solid rgba(238,231,217,.08);
+    backdrop-filter: blur(8px);
+}
+
+.header-logo {
+    color: var(--wine);
+    font-family: 'Playfair Display',serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.header h2 {
+    color: var(--wine);
+    font-family: 'Playfair Display',serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.header.scrolled h2 { color: var(--cream); }
+
+/* LANGUAGE */
+.language-menu {
+    position: relative;
+    font-family: Arial,sans-serif;
+}
+
+.language-btn {
+    background: transparent;
+    color: var(--wine);
+    border: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.header.scrolled .language-btn { color: white; }
+
+.language-options {
+    display: none;
+    position: absolute;
+    top: 35px;
+    right: 0;
+    min-width: 65px;
+    padding: 7px;
+    text-align: center;
+    border: 1px solid rgba(53,6,22,.15);
+    border-radius: 12px;
+    background: var(--cream);
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.language-options.show { display: block; }
+
+.language-options button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    color: var(--wine);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* HERO VIDEO */
+.hero-video {
+    width: 100%;
+    height: min(100svh,850px);
+    min-height: 560px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: none;
+}
+
+/* STORY */
+.story-section {
+    width: min(90%,1400px);
+    margin: 150px auto;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    direction: ltr;
+    position: relative;
+}
+
+.story-image {
+    width: 44%;
+    height: 675px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    filter: saturate(.82);
+}
+
+.story-image::after {
+    content: "";
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 1px solid rgba(199,164,119,.55);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.story-content {
+    flex: 1;
+    min-width: 0;
+    color: var(--wine);
+    font-family: 'Cairo',sans-serif;
+    text-align: left;
+}
+
+.story-label {
+    color: var(--wine);
+    font-family: 'Playfair Display',serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.story-content h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 40px;
+    font-weight: 500;
+    margin: 20px 0 25px;
+    color: var(--wine);
+}
+
+.story-content p {
+    font-family: 'Cairo',sans-serif;
+    font-size: 12px;
+    line-height: 2.1;
+    color: var(--wine);
+    margin-bottom: 18px;
+    font-weight: 300;
+}
+
+/* TITLES */
+.section-title {
+    font-family: 'Cormorant Garamond',serif !important;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 58px;
+    line-height: .95;
+    text-align: left;
+    direction: ltr;
+    color: var(--wine);
+    width: 84%;
+    margin: 100px auto 60px;
+    position: relative;
+    text-wrap: balance;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 74px;
+    height: 1px;
+    margin-top: 26px;
+    background: var(--gold);
+}
+
+.section-title-center {
+    font-family: 'Cormorant Garamond',serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.5;
+    text-align: center;
+    direction: ltr;
+    color: var(--wine);
+    width: 84%;
+    margin: 100px auto 60px;
+    text-wrap: balance;
+}
+
+/* CATEGORY TITLES */
+.category-title {
+    color: var(--wine);
+    text-align: left;
+    direction: ltr;
+    width: 84%;
+    margin: 60px auto 25px;
+    font-family: 'Playfair Display',serif;
+}
+
+/* DESSERT CARDS */
+.three-images {
+    width: min(92%,1100px);
+    max-width: 1100px;
+    margin: 75px auto 120px;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 35px 15px;
+    justify-content: center;
+}
+
+.dessert-card {
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.dessert-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 7;
+    object-fit: cover;
+    display: block;
+    transform: none;
+    transition: none;
+}
+
+.dessert-card:hover img { transform: none; }
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+    padding: 14px 2px;
+    gap: 12px;
+    color: var(--wine);
+    font-family: 'Cairo',sans-serif;
+}
+
+.your-text {
+    font-family: 'Cormorant Garamond',serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--wine);
+    white-space: nowrap;
+}
+
+/* MENU */
+.hot-menu {
+    width: min(94%,1100px);
+    margin: 80px auto;
+    background: transparent;
+    padding: 25px 0;
+    color: var(--wine);
+    text-align: left;
+}
+
+.menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    direction: ltr;
+    gap: 25px;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display',serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--wine);
+}
+
+.menu-heading div {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg,rgba(53,6,22,.7),transparent);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    border: 1px solid var(--wine-light);
+    border-radius: 10px;
+    padding: 17px 20px;
+    min-height: 128px;
+    background: var(--wine);
+    position: relative;
+    overflow: hidden;
+    transition: border-color .4s;
+}
+
+.menu-card:hover { border-color: var(--gold); }
+
+.menu-card h3 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 24px;
+    font-style: italic;
+    margin: 0 0 3px;
+    color: var(--cream);
+}
+
+.menu-card h4 {
+    font-family: Arial,sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 5px 0;
+    color: var(--cream);
+}
+
+.menu-card p {
+    color: var(--cream);
+    font-family: Arial,sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* MATCHA IMAGE */
+.img-matcha {
+    height: auto;
+    max-height: 850px;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* CREATIONS VIDEOS */
+.creations-section {
+    width: 90%;
+    max-width: 1700px;
+    margin: 25px auto 100px;
+    position: relative;
+    direction: ltr;
+    overflow: hidden;
+}
+
+.creations-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.creations-track::-webkit-scrollbar { display: none; }
+
+.creation-video {
+    flex: 0 0 calc(25% - 9px);
+    min-width: 0;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    background: var(--wine);
+}
+
+/* FINAL MESSAGE / FOOTER */
+#finalMessage {
+    display: block;
+    width: 84%;
+    margin: 80px auto 35px;
+    padding: 0;
+    text-align: center;
+    color: var(--wine);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    filter: none;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+body.arabic #finalMessage {
+    font-family: 'Tajawal',sans-serif !important;
+    font-size: 34px;
+    font-weight: 300;
+    font-style: normal;
+    line-height: 1.8;
+    color: var(--wine);
+    letter-spacing: 0;
+    text-align: center;
+}
+
+/* FOOTER BUTTONS */
+.footer-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin: 35px auto 70px;
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+}
+
+.location-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 280px;
+    min-height: 36px;
+    border-radius: 50px;
+    background: var(--wine);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 16px;
+    transition: .3s;
+}
+
+.location-btn:hover {
+    background: var(--wine);
+    color: var(--cream);
+    transform: none;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.social-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 182px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--wine);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--wine);
+    text-decoration: none;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.social-btn:hover {
+    background: transparent;
+    color: var(--wine);
+    transform: none;
+}
+
+/* BACK TO TOP */
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1200;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(53,6,22,.35);
+    border-radius: 50%;
+    color: var(--cream);
+    background: var(--wine);
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: .3s var(--ease);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(4px);
+    transition: opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);
+    transition-delay: var(--reveal-delay,0ms);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* ARABIC MODE */
+body.arabic, body.arabic * {
+    font-family: 'Tajawal',sans-serif !important;
+    font-weight: 300;
+}
+
+body.arabic { direction: rtl; }
+
+body.arabic .header {
+    direction: ltr;
+    flex-direction: row-reverse;
+}
+
+body.arabic .header h2 {
+    font-family: 'Tajawal',sans-serif !important;
+    font-weight: 300 !important;
+    letter-spacing: 0 !important;
+}
+
+body.arabic .language-options {
+    right: auto;
+    left: 0;
+}
+
+body.arabic .story-section { direction: rtl; }
+body.arabic .story-content { text-align: right; }
+body.arabic .story-content h2 { font-style: normal; }
+
+body.arabic .section-title,
+body.arabic .section-title-center {
+    direction: rtl;
+    font-style: normal;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+body.arabic .section-title { text-align: right; }
+body.arabic .category-title { direction: rtl; text-align: right; }
+
+body.arabic .menu-heading {
+    direction: rtl;
+    justify-content: flex-start;
+    text-align: right;
+    letter-spacing: 0;
+}
+
+body.arabic .menu-heading div {
+    background: linear-gradient(270deg,rgba(53,6,22,.7),transparent);
+}
+
+body.arabic .hot-menu,
+body.arabic .menu-card { text-align: right; }
+
+body.arabic .card-info {
+    direction: ltr;
+    justify-content: space-between;
+    text-align: right;
+}
+
+body.arabic .card-info .your-text {
+    text-align: right;
+    font-style: normal;
+}
+
+body.arabic .footer-buttons { direction: rtl; }
+
+body.arabic .story-image::after {
+    inset: 18px 18px -18px -18px;
+}
+
+body.arabic .back-to-top {
+    right: auto;
+    left: 24px;
+}
+
+/* RESPONSIVE TABLET */
+@media (min-width:701px) and (max-width:1024px) {
+    .header { padding: 20px 30px; }
+    .header.scrolled { padding: 14px 30px; }
+    .story-section { width: 90%; gap: 30px; }
+    .story-image {
+        width: 46%;
+        flex-basis: 46%;
+        height: clamp(350px,55vw,550px);
+    }
+    .three-images {
+        width: 90%;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 18px;
+    }
+    .menu-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .creation-video {
+        flex: 0 0 calc(33.333% - 8px);
+        height: clamp(300px,45vw,420px);
+    }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width:700px) {
+    .header { padding: 16px 18px; }
+    .header.scrolled { padding: 12px 18px; }
+    .header h2 { font-size: 17px; }
+    .language-btn { font-size: 12px; }
+
+    /* MOBILE HERO VIDEO */
+    .hero-video {
+        width: 450px;
+        height: min(450px,620px);
+        min-height: 0;
+        aspect-ratio: 9 / 14;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .story-section {
+        width: 92%;
+        max-width: 100%;
+        margin: 65px auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .story-image {
+        width: 43%;
+        height: clamp(220px,65vw,340px);
+        flex: 0 0 43%;
+        min-width: 0;
+    }
+
+    .story-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .story-image::after { inset: 10px -10px -10px 10px; }
+
+    .story-content {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .story-label { font-size: 9px; letter-spacing: 1px; }
+
+    .story-content h2 {
+        font-size: clamp(16px,4vw,21px);
+        line-height: 1.3;
+        margin: 8px 0 12px;
+    }
+
+    .story-content p {
+        font-size: clamp(9px,2.4vw,12px);
+        line-height: 1.85;
+        margin-bottom: 5px;
+    }
+
+    body.arabic .story-section { flex-direction: row-reverse; }
+    body.arabic .story-content { text-align: right; }
+
+    body.arabic .story-image::after {
+        inset: 10px 10px -10px -10px;
+    }
+
+    .section-title {
+        width: 90%;
+        font-size: clamp(29px,8vw,38px);
+        line-height: 1.1;
+        margin: 55px auto 30px;
+    }
+
+    .section-title-center {
+        width: 90%;
+        font-size: clamp(15px,4vw,19px);
+        line-height: 1.7;
+        margin: 55px auto 30px;
+    }
+
+    .category-title {
+        width: 92%;
+        font-size: clamp(15px,4vw,18px);
+        margin: 35px auto 15px;
+    }
+
+    .three-images {
+        width: 92%;
+        max-width: 92%;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 20px 12px;
+        margin: 45px auto 60px;
+    }
+
+    .dessert-card { width: 100%; min-width: 0; }
+
+    .dessert-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 7;
+        object-fit: cover;
+    }
+
+    .card-info {
+        padding: 7px 1px;
+        gap: 5px;
+        font-size: clamp(9px,2.5vw,12px);
+    }
+
+    .your-text { font-size: clamp(10px,2.8vw,13px); }
+
+    .hot-menu {
+        width: 94%;
+        margin: 40px auto;
+        padding: 12px 0;
+    }
+
+    .menu-heading {
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 11px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .menu-card {
+        min-width: 0;
+        min-height: 90px;
+        padding: 12px 10px;
+    }
+
+    .menu-card h3 { font-size: clamp(16px,4.5vw,20px); }
+    .menu-card h4 { font-size: 10px; }
+    .menu-card p { font-size: 11px; }
+
+    .img-matcha { height: auto; width: 100%; }
+
+    .creations-section { width: 94%; }
+    .creations-track { gap: 7px; }
+
+    .creation-video {
+        flex: 0 0 calc(50% - 4px);
+        height: clamp(230px,70vw,330px);
+    }
+
+    #finalMessage {
+        width: 90%;
+        font-size: clamp(19px,5vw,24px);
+        line-height: 1.8;
+        margin: 55px auto 25px;
+    }
+
+    body.arabic #finalMessage {
+        font-size: clamp(22px,6vw,28px);
+        line-height: 1.9;
+    }
+
+    .footer-buttons {
+        gap: 7px;
+        margin: 20px auto 45px;
+        padding: 0 10px;
+    }
+
+    .location-btn { width: 70%; min-height: 34px; }
+    .social-buttons { gap: 10px; }
+
+    .social-btn {
+        width: 44%;
+        min-height: 34px;
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .back-to-top {
+        bottom: 16px;
+        right: 16px;
+        width: 39px;
+        height: 39px;
+    }
+
+    body.arabic .back-to-top {
+        right: auto;
+        left: 16px;
+    }
+}
+
+@media (max-width:380px) {
+    .story-section { gap: 10px; }
+    .story-image { width: 42%; flex-basis: 42%; height: 240px; }
+    .story-content h2 { font-size: 17px; }
+    .story-content p { font-size: 8px; line-height: 1.8; }
+    .story-label { font-size: 8px; }
+    .your-text { font-size: 10px; }
+    .menu-grid { gap: 8px; }
+    .three-images { gap: 16px 9px; }
+}
+
+/* WIDE DESKTOP */
+@media (min-width:1440px) {
+    .story-section { max-width: 1450px; }
+    .three-images { max-width: 1150px; gap: 30px; }
+    .hot-menu { max-width: 1100px; }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; filter: none; }
+}
+
+/* STORY MOBILE FIX */
+@media (max-width:700px) {
+    .story-section {
+        align-items: center;
+        gap: 13px;
+        direction: ltr;
+        flex-direction: row;
+    }
+
+    .story-content { flex: 1; min-width: 0; }
+
+    .story-label {
+        font-size: 7px;
+        letter-spacing: .5px;
+    }
+
+    .story-content h2 {
+        font-size: 12px;
+        line-height: 1.3;
+        margin: 5px 0 8px;
+    }
+
+    .story-content p {
+        font-size: 7.5px;
+        line-height: 1.45;
+        margin: 0;
+        font-weight: 300;
+    }
+
+    .story-image {
+        flex: 0 0 43%;
+        width: 43%;
+    }
+
+    body.arabic .story-section {
+        direction: ltr;
+        flex-direction: row-reverse;
+    }
+
+    body.arabic .story-content { text-align: right; }
+
+    body.arabic .story-image::after {
+        inset: 10px 10px -10px -10px;
+    }
+}
+
+.story-image::after { display: none !important; }
+</style>
+</head>
+
+<body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- HEADER -->
+<header class="header">
+    <h2 data-en="Doe" data-ar="دو">Doe</h2>
+    <div class="language-menu">
+        <button class="language-btn" type="button" onclick="toggleLanguageMenu()">
+            <span id="currentLanguage">EN</span>
+        </button>
+        <div class="language-options" id="languageOptions">
+            <button type="button" onclick="changeLanguage('ar')">AR</button>
+            <button type="button" onclick="changeLanguage('en')">EN</button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO VIDEO -->
+<video
+    id="heroVideo"
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto">
+</video>
+
+<!-- STORY -->
+<section class="story-section">
+    <div class="story-image">
+        <img src="photo/image copy 18.png" alt="DO I DO">
+    </div>
+
+    <div class="story-content">
+        <h2 data-en="Doe" data-ar="دو">Doe</h2>
+
+        <h2 data-en="YES, MOMENTS WORTH LIVING."
+            data-ar="نعم، لحظات تستحق أن تُعاش.">
+            YES, MOMENTS WORTH LIVING.
+        </h2>
+
+        <p
+            data-en="At DO, we believe that coffee is more than just a drink; it is an experience filled with warmth and beauty. From the moment the aroma of freshly roasted coffee beans fills the air to the very first sip of a cup prepared with care and passion, we pay attention to every detail to offer you an experience worth returning for. We carefully select our flavors and serve our drinks and desserts with creativity and dedication, bringing together exceptional taste and a welcoming atmosphere that makes you feel at ease. At DO, we want every visit to be more than just a stop for coffee; we want it to be a space for beautiful moments, warm gatherings, and little details that make your day brighter. Because sometimes, the most beautiful stories begin with a cup of coffee."
+            data-ar="في دو، نؤمن أن القهوة ليست مجرد مشروب، بل تجربة تحمل بين تفاصيلها الكثير من الدفء والجمال. من اللحظة التي تفوح فيها رائحة حبوب القهوة الطازجة، وحتى أول رشفة من كوب أُعدّ بعناية وشغف، نهتم بكل تفصيلة لنمنحكم تجربة مختلفة تستحق التكرار. نختار نكهاتنا بعناية، ونقدم مشروباتنا وحلوياتنا بروح من الإبداع والاهتمام، لنصنع مزيجًا يجمع بين المذاق المميز والأجواء التي تشعركم بالراحة. في دو، نحب أن تكون كل زيارة أكثر من مجرد توقف لتناول القهوة؛ نريدها مساحة للحظات الجميلة، واللقاءات الدافئة، والتفاصيل الصغيرة التي تجعل يومكم أجمل. لأن أجمل الحكايات أحيانًا تبدأ من فنجان قهوة.">
+            At DO, we believe that coffee is more than just a drink; it is an experience filled with warmth and beauty. From the moment the aroma of freshly roasted coffee beans fills the air to the very first sip of a cup prepared with care and passion, we pay attention to every detail to offer you an experience worth returning for. We carefully select our flavors and serve our drinks and desserts with creativity and dedication, bringing together exceptional taste and a welcoming atmosphere that makes you feel at ease. At DO, we want every visit to be more than just a stop for coffee; we want it to be a space for beautiful moments, warm gatherings, and little details that make your day brighter. Because sometimes, the most beautiful stories begin with a cup of coffee
+        </p>
+    </div>
+</section>
+
+<!-- MAIN TITLE -->
+<h1 class="section-title"
+    data-en="Where indulgence,<br>becomes art."
+    data-ar="حيث تتحول المتعة،<br>إلى فن.">
+    Where indulgence,<br>becomes art.
+</h1>
+
+<!-- COFFEE -->
+<section class="hot-menu">
+    <div class="menu-heading">
+        <span data-en="Coffee" data-ar="القهوه">Coffee</span>
+        <div></div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h3 data-en="Colombian" data-ar="كولومبي">Colombian</h3>
+            <br>
+            <p data-en="9 SAR" data-ar="9 ريال">9 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Ethiopian" data-ar="اثيوبي">Ethiopian</h3>
+            <br>
+            <p data-en="12 SAR" data-ar="12 ريال">12 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Premium peach harvest" data-ar="محصول فاخر خوخ">Premium peach harvest</h3>
+            <br>
+            <p data-en="16 SAR" data-ar="16 ريال">16 SAR</p>
+        </div>
+    </div>
+</section>
+
+<!-- MATCHA -->
+<section class="hot-menu">
+    <div class="menu-heading">
+        <span data-en="Matha" data-ar="الماتشا">Matha</span>
+        <div></div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h3 data-en="pink Matcha" data-ar="بنك ماتشا">pink Matcha</h3>
+            <br>
+            <p data-en="24 SAR" data-ar="24 ريال">24 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Coconut matcha" data-ar="كوكنت ماتشا">Coconut matcha</h3>
+            <br>
+            <p data-en="25 SAR" data-ar="25 ريال">25 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Celebration Matcha" data-ar="ماتشا الاحتفال">Celebration Matcha</h3>
+            <br>
+            <p data-en="25 SAR" data-ar="25 ريال">25 SAR</p>
+        </div>
+    </div>
+</section>
+
+<!-- DRINKS -->
+<section class="hot-menu">
+    <div class="menu-heading">
+        <span data-en="Drinks" data-ar="المشروبات">Drinks</span>
+        <div></div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h3 data-en="Espresso" data-ar="اسبريسو">Espresso</h3>
+            <br>
+            <p data-en="12 SAR" data-ar="12 ريال">12 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Alfredo espresso" data-ar="الفريدو اسبريسو">Alfredo espresso</h3>
+            <br>
+            <p data-en="14 SAR" data-ar="14 ريال">14 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Espresso berry" data-ar="أسبريسو توت">Espresso berry</h3>
+            <br>
+            <p data-en="15 SAR" data-ar="15 ريال">15 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Espresso peach" data-ar="اسبريسو خوخ">Espresso peach</h3>
+            <br>
+            <p data-en="15 SAR" data-ar="15 ريال">15 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Berry alfredo" data-ar="الفريدو توت">Berry alfredo</h3>
+            <br>
+            <p data-en="16 SAR" data-ar="16 ريال">16 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Peach alfredo" data-ar="الفريدو خوخ">Peach alfredo</h3>
+            <br>
+            <p data-en="17 SAR" data-ar="17 ريال">17 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Iced toffee frappuccino" data-ar="ايس فرابتشينو توفي">Iced toffee frappuccino</h3>
+            <br>
+            <p data-en="18 SAR" data-ar="18 ريال">18 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Iced chocolate frappuccino" data-ar="ايس فرابتشينو تشوكلت">Iced chocolate frappuccino</h3>
+            <br>
+            <p data-en="19 SAR" data-ar="19 ريال">19 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Coco wave" data-ar="كوكو ويف">Coco wave</h3>
+            <br>
+            <p data-en="26 SAR" data-ar="26 ريال">26 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Dragon Hibiscus" data-ar="دراقون كركديه">Dragon Hibiscus</h3>
+            <br>
+            <p data-en="12 SAR" data-ar="12 ريال">12 SAR</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAMILY BOXES -->
+<section class="hot-menu">
+    <div class="menu-heading">
+        <span data-en="Family Boxes" data-ar="البوكسات العائلية">Family Boxes</span>
+        <div></div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h3 data-en="Coffee of the Day" data-ar="قهوه اليوم">Coffee of the Day</h3>
+            <br>
+            <p data-en="40 SAR" data-ar="40 ريال">40 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Classic Matcha Frappuccino" data-ar="كلاسيك ماتشا فرابتشينو">Classic Matcha Frappuccino</h3>
+            <br>
+            <p data-en="90 SAR" data-ar="90 ريال">90 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Lavender Matcha Frappuccino" data-ar="لافندر ماتشا فرابتشينو">Lavender Matcha Frappuccino</h3>
+            <br>
+            <p data-en="92 SAR" data-ar="92 ريال">92 SAR</p>
+        </div>
+
+        <div class="menu-card">
+            <h3 data-en="Pink Matcha Frappuccino" data-ar="بنك ماتشا فرابتشينو">Pink Matcha Frappuccino</h3>
+            <br>
+            <p data-en="95 SAR" data-ar="95 ريال">95 SAR</p>
+        </div>
+    </div>
+</section>
+
+<!-- DESSERTS -->
+<h2 class="category-title" data-en="Desserts" data-ar="حلويات ">Desserts</h2>
+
+<section class="three-images">
+    <div class="dessert-card">
+        <img src="photo/image copy 22.png" alt="Fruity Cake">
+        <div class="card-info">
+            <span class="your-text" data-en="22 SAR" data-ar="22 ريال">22 SAR</span>
+            <span class="your-text" data-en="Toffee french toast" data-ar="فرنش توست توفي">Toffee french toast</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="3 SAR" data-ar="3 ريال">3 SAR</span>
+            <span class="your-text" data-en="Add Ice Cream " data-ar="اضافه ايسكريم ">Add Ice Cream</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 20.png" alt="Classic Tiramisu">
+        <div class="card-info">
+            <span class="your-text" data-en="22 SAR" data-ar="22 ريال">22 SAR</span>
+            <span class="your-text" data-en="Bacon french toast" data-ar="فرنش توست بيكان">Bacon french toast</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="3 SAR" data-ar="3 ريال">3 SAR</span>
+            <span class="your-text" data-en="Add Ice Cream " data-ar="اضافه ايسكريم ">Add Ice Cream</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 21.png" alt="Mini Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="22 SAR" data-ar="22 ريال">22 SAR</span>
+            <span class="your-text" data-en="Chocolate french toast" data-ar="فرنش توست تشوكلت">Chocolate french toast</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="3 SAR" data-ar="3 ريال">3 SAR</span>
+            <span class="your-text" data-en="Add Ice Cream " data-ar="اضافه ايسكريم ">Add Ice Cream</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 19.png" alt="Tarte Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="13 SAR" data-ar="13 ريال">13 SAR</span>
+            <span class="your-text" data-en="Pistachio cookies" data-ar="كوكيز بستاشيو">Pistachio cookies</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="3 SAR" data-ar="3 ريال">3 SAR</span>
+            <span class="your-text" data-en="Add Ice Cream " data-ar="اضافه ايسكريم ">Add Ice Cream</span>
+        </div>
+    </div>
+</section>
+
+<!-- ADDITIONS -->
+<h2 class="section-title-center"
+    data-en="Add  <br>Vanilla Milk  Almond Milk   Coconut Milk   Oat Milk "
+    data-ar="الاضافات <br>حليب فانيلا   حليب اللوز   حليب جوز الهند   حليب الشوفان">
+    Add
+</h2>
+
+<h2 class="category-title" data-en="Matha" data-ar="ماتشا">Matha</h2>
+
+<section class="three-images">
+    <div class="dessert-card">
+        <img src="photo/image copy 23.png" alt="Alfredo Espresso">
+        <div class="card-info">
+            <span class="your-text" data-en="18 SAR" data-ar="18 ريال">18 SAR</span>
+            <span class="your-text" data-en="Classic matcha" data-ar="كلاسيك  ماتشا">Classic matcha</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 24.png" alt="Alfredo Espresso">
+        <div class="card-info">
+            <span class="your-text" data-en="21 SAR" data-ar="21 ريال">21 SAR</span>
+            <span class="your-text" data-en="Classic matcha frappuccino" data-ar="كلاسيك فرابتشينو ماتشا">Classic matcha frappuccino</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 25.png" alt="Alfredo Espresso">
+        <div class="card-info">
+            <span class="your-text" data-en="22 SAR" data-ar="22 ريال">22 SAR</span>
+            <span class="your-text" data-en="Lavender matcha frappuccino" data-ar=" لافندر فرابتشينو ماتشا">Lavender matcha frappuccino</span>
+        </div>
+    </div>
+</section>
+
+<!-- DRINKS -->
+<h2 class="category-title" data-en="Drinks" data-ar="المشروبات">Drinks</h2>
+
+<section class="three-images">
+    <div class="dessert-card">
+        <img src="photo/image copy 26.png" alt="Tarte Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="17 SAR" data-ar="17 ريال">17 SAR</span>
+            <span class="your-text" data-en="Iced mocha" data-ar="ايس موكا">Iced mocha</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 27.png" alt="Mini Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="9 SAR" data-ar="9 ريال">9 SAR</span>
+            <span class="your-text" data-en="Small coffee of the day" data-ar="قهوة اليوم صغير">Small coffee of the day</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="10 SAR" data-ar="10 ريال">10 SAR</span>
+            <span class="your-text" data-en="Large coffee of the day" data-ar="قهوة اليوم كبير">Large coffee of the day</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 28.png" alt="Tarte Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="13 SAR" data-ar="13 ريال">13 SAR</span>
+            <span class="your-text" data-en="Flat white" data-ar="فلات وايت">Flat white</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 29.png" alt="Tarte Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="14 SAR" data-ar="14 ريال">14 SAR</span>
+            <span class="your-text" data-en="Cappuccino" data-ar="كابتشينو">Cappuccino</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 30.png" alt="Mini Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="17 SAR" data-ar="17 ريال">17 SAR</span>
+            <span class="your-text" data-en="Small coffee of the day" data-ar="سبانش لاتيه صغير">Small coffee of the day</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="18 SAR" data-ar="18 ريال">18 SAR</span>
+            <span class="your-text" data-en="Large coffee of the day" data-ar="سبانش لاتيه كبير">Large coffee of the day</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 31.png" alt="Mini Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="15 SAR" data-ar="15 ريال">15 SAR</span>
+            <span class="your-text" data-en="Small coffee of the day" data-ar="لاتيه صغير">Small coffee of the day</span>
+        </div>
+        <div class="card-info">
+            <span class="your-text" data-en="16 SAR" data-ar="16 ريال">16 SAR</span>
+            <span class="your-text" data-en="Large coffee of the day" data-ar="لاتيه كبير">Large coffee of the day</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 32.png" alt="Tarte Dou">
+        <div class="card-info">
+            <span class="your-text" data-en="10 SAR" data-ar="10 ريال">10 SAR</span>
+            <span class="your-text" data-en="Hibiscus" data-ar="كركديه">Hibiscus</span>
+        </div>
+    </div>
+</section>
+
+<img src="photo/image copy 33.png" class="img-matcha" alt="Matcha">
+
+<h2 class="section-title-center"
+    data-en="Matcha Powder"
+    data-ar="بودرة الماتشا">
+    Matcha Powder
+</h2>
+
+<section class="three-images">
+    <div class="dessert-card">
+        <img src="photo/image copy 34.png" alt="Matcha Creation 1">
+    </div>
+    <div class="dessert-card">
+        <img src="photo/image copy 35.png" alt="Matcha Creation 2">
+    </div>
+    <div class="dessert-card">
+        <img src="photo/image copy 36.png" alt="Matcha Creation 3">
+    </div>
+</section>
+
+<img src="photo/image copy 37.png" class="img-matcha" alt="Matcha">
+
+<h2 class="section-title-center"
+    data-en="Mug  <br> Lifetime Coffee Refills 5 SAR"
+    data-ar="مق <br> اعادة تعبئة قهوه لمدى الحياة 5 ريال">
+    Mug
+</h2>
+
+<section class="three-images">
+    <div class="dessert-card">
+        <img src="photo/image copy 38.png">
+        <div class="card-info">
+            <span class="your-text" data-en="35 SAR" data-ar="35 ريال">35 SAR</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 39.png">
+        <div class="card-info">
+            <span class="your-text" data-en="35 SAR" data-ar="35 ريال">35 SAR</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 40.png">
+        <div class="card-info">
+            <span class="your-text" data-en="35 SAR" data-ar="35 ريال">35 SAR</span>
+        </div>
+    </div>
+
+    <div class="dessert-card">
+        <img src="photo/image copy 41.png">
+        <div class="card-info">
+            <span class="your-text" data-en="35 SAR" data-ar="35 ريال">35 SAR</span>
+        </div>
+    </div>
+</section>
+
+<!-- YOUR CREATIONS -->
+<h2 class="section-title-center"
+    data-en="Your Creations"
+    data-ar="إبداعاتكم">
+    Your Creations
+</h2>
+
+<section class="creations-section">
+    <div class="creations-track" id="creationsTrack">
+        <video class="creation-video" playsinline preload="metadata" autoplay muted loop>
+            <source src="photo/7976688325_tk copy.mp4" type="video/mp4">
+        </video>
+
+        <video class="creation-video" playsinline preload="metadata" autoplay muted loop>
+            <source src="photo/7976688325_tk.mp4" type="video/mp4">
+        </video>
+
+        <video class="creation-video" playsinline preload="metadata" autoplay muted loop>
+            <source src="photo/7976688325_tkbn.mp4" type="video/mp4">
+        </video>
+
+        <video class="creation-video" playsinline preload="metadata" autoplay muted loop>
+            <source src="photo/7976688325_tkr.mp4" type="video/mp4">
+        </video>
+    </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+<h2 id="finalMessage" class="section-title-center"
+    data-en="You're Always Welcome&lt;br&gt;&lt;br&gt;Find us in Riyadh, or follow along for the small moments we share daily"
+    data-ar="أنتم دائماً موضع ترحيب&lt;br&gt;&lt;br&gt;زورونا في الرياض، وتابعونا لنشارككم أجمل لحظاتنا اليومية.">
+
+    You're Always Welcome<br><br>
+    Find us in Riyadh, or follow along for the small moments we share daily
+</h2>
+
+<!-- FOOTER -->
+<div id="footerButtons" class="footer-buttons">
+    <a href="https://www.google.com/maps/place/Doe%7C%D8%AF%D9%88%E2%80%AD/@25.341512,49.5886613,17z/data=!3m1!4b1!4m6!3m5!1s0x3e3791006b7c652d:0xd86c86e5661049de!8m2!3d25.341512!4d49.5912362!16s%2Fg%2F11wb03jrkc?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+       target="_blank"
+       rel="noopener"
+       class="location-btn"
+       data-en="Our Location"
+       data-ar="موقعنا على الخريطة">
+       Our Location
+    </a>
+
+    <div class="social-buttons">
+        <a href="https://www.instagram.com/doe.ksa/"
+           target="_blank"
+           rel="noopener"
+           class="social-btn"
+           data-en="Follow Us on Instagram"
+           data-ar="تابعونا على انستغرام">
+           Follow Us on Instagram
+        </a>
+
+        <a href="https://www.tiktok.com/@doe.ksa"
+           target="_blank"
+           rel="noopener"
+           class="social-btn"
+           data-en="Follow Us on TikTok"
+           data-ar="تابعونا على تيك توك">
+           Follow Us on TikTok
+        </a>
+    </div>
+</div>
+
+<script>
+/* HERO VIDEO */
+const heroVideo = document.getElementById("heroVideo");
+
+const desktopVideo = "photo/video_2026-11-22_11-11-53 copy.mp4";
+const mobileVideo = "photo/video_2026-11-22_11-11-53 copy.mp4";
+
+const mobileScreen = window.matchMedia("(max-width: 700px)");
+
+function playHeroVideo() {
+    const playPromise = heroVideo.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+    }
+}
+
+function changeHeroVideo() {
+    const newVideo = mobileScreen.matches ? mobileVideo : desktopVideo;
+
+    if (heroVideo.getAttribute("src") !== newVideo) {
+        heroVideo.pause();
+        heroVideo.src = newVideo;
+        heroVideo.load();
+
+        heroVideo.addEventListener("loadeddata", playHeroVideo, { once: true });
+    } else {
+        playHeroVideo();
+    }
+}
+
+changeHeroVideo();
+
+if (mobileScreen.addEventListener) {
+    mobileScreen.addEventListener("change", changeHeroVideo);
+} else {
+    mobileScreen.addListener(changeHeroVideo);
+}
+
+document.addEventListener("touchstart", playHeroVideo, { once: true });
+
+/* LANGUAGE MENU */
+function toggleLanguageMenu() {
+    document.getElementById("languageOptions").classList.toggle("show");
+}
+
+/* CHANGE LANGUAGE */
+function changeLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("arabic", lang === "ar");
+
+    document.getElementById("currentLanguage").textContent = lang.toUpperCase();
+
+    document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+        element.innerHTML = element.getAttribute("data-" + lang);
+    });
+
+    try {
+        localStorage.setItem("siteLanguage", lang);
+    } catch (error) {}
+
+    document.getElementById("languageOptions").classList.remove("show");
+}
+
+/* RESTORE LANGUAGE */
+document.addEventListener("DOMContentLoaded", () => {
+    let savedLanguage = "en";
+
+    try {
+        savedLanguage = localStorage.getItem("siteLanguage") || "en";
+    } catch (error) {}
+
+    changeLanguage(savedLanguage);
+});
+
+/* CLOSE LANGUAGE MENU */
+document.addEventListener("click", event => {
+    const menu = document.querySelector(".language-menu");
+
+    if (!menu.contains(event.target)) {
+        document.getElementById("languageOptions").classList.remove("show");
+    }
+});
+
+/* SCROLL PROGRESS + HEADER */
+const progress = document.getElementById("scrollProgress");
+const topButton = document.getElementById("backToTop");
+const header = document.querySelector(".header");
+
+function updateScrollUI() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+    progress.style.width = percent + "%";
+    header.classList.toggle("scrolled", window.scrollY > 50);
+    topButton.classList.toggle("visible", window.scrollY > 500);
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
+
+/* BACK TO TOP */
+topButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* SCROLL REVEAL */
+document.addEventListener("DOMContentLoaded", () => {
+    const revealTargets = document.querySelectorAll(
+        ".story-section, .section-title, .section-title-center, " +
+        ".hot-menu, .category-title, .dessert-card, " +
+        ".menu-card, .creation-video, .footer-buttons"
+    );
+
+    revealTargets.forEach(element => {
+        element.classList.add("reveal");
+
+        const parent = element.parentElement;
+
+        if (parent) {
+            const siblings = Array.from(parent.children).filter(child =>
+                child.matches(".menu-card, .dessert-card, .creation-video")
+            );
+
+            if (siblings.length > 1) {
+                const siblingIndex = siblings.indexOf(element);
+
+                element.style.setProperty(
+                    "--reveal-delay",
+                    `${siblingIndex * 100}ms`
+                );
+            }
+        }
+    });
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                } else {
+                    entry.target.classList.remove("is-visible");
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealTargets.forEach(element => revealObserver.observe(element));
+    } else {
+        revealTargets.forEach(element => element.classList.add("is-visible"));
+    }
+});
+
+/* VIDEO PERFORMANCE */
+document.addEventListener("DOMContentLoaded", () => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const video = entry.target;
+
+            if (entry.isIntersecting) {
+                const playPromise = video.play();
+
+                if (playPromise?.catch) {
+                    playPromise.catch(() => {});
+                }
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll("video").forEach(video => {
+        videoObserver.observe(video);
+    });
+});
+</script>
+
+</body>
+</html>
